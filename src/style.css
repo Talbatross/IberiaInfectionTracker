@@ -1,0 +1,250 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f5f5f7;
+  --box: #fff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #d1d1d6;
+  --quiet: #e5e5ea;
+  --top-bg: #fdeaea;
+  --live-bg: #fff4e5;
+  --later-bg: #ececef;
+  --button-bg: #fff;
+  --epidemic: #c0392b;
+  --pick: #2e8b57;
+  --blue: #2b6cb0;
+  --yellow: #d69e2e;
+  --black: #1d1d1f;
+  --red: #c53030;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000;
+    --box: #1c1c1e;
+    --text: #f5f5f7;
+    --muted: #98989d;
+    --line: #48484a;
+    --quiet: #2c2c2e;
+    --top-bg: #3a1d1d;
+    --live-bg: #33270f;
+    --later-bg: #1c1c1e;
+    --button-bg: #2c2c2e;
+    --epidemic: #d9483a;
+    --pick: #3fb950;
+    --blue: #4a90e2;
+    --yellow: #f0c040;
+    --black: #0a0a0a;
+    --red: #e5534b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.35 -apple-system, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+#app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 12px calc(84px + env(safe-area-inset-bottom));
+}
+
+.banner {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--epidemic);
+  color: #fff;
+  font-weight: 600;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top)) 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stats span:first-child { flex: 1; }
+
+.menu-button {
+  border: 0;
+  background: var(--quiet);
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.menu {
+  background: var(--box);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-row span { flex: 1; }
+
+.menu-row button {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--button-bg);
+  font-size: 22px;
+}
+
+.menu-row strong {
+  min-width: 1.5em;
+  text-align: center;
+  font-size: 20px;
+}
+
+.menu-new {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--epidemic);
+  background: transparent;
+  color: var(--epidemic);
+  font-weight: 600;
+}
+
+.layer {
+  border-radius: 14px;
+  padding: 10px 10px 12px;
+  margin-bottom: 10px;
+  background: var(--later-bg);
+}
+
+.layer.live { background: var(--live-bg); }
+.layer.top { background: var(--top-bg); }
+
+.layer h2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 2px 8px;
+  font-size: 15px;
+}
+
+.layer h2 span:last-child { white-space: nowrap; }
+
+.cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.city {
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 3px solid var(--line);
+  background: var(--button-bg);
+  font-size: 16px;
+}
+
+.city.blue { border-color: var(--blue); }
+.city.yellow { border-color: var(--yellow); }
+.city.black { border-color: var(--black); }
+.city.red { border-color: var(--red); }
+
+@media (prefers-color-scheme: dark) {
+  .city.black { box-shadow: 0 0 0 1px #8e8e93; }
+}
+
+.city:active:not(:disabled) { transform: scale(0.96); }
+
+.note {
+  margin: 8px 2px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.discard {
+  background: transparent;
+  border: 2px dashed var(--line);
+}
+
+.discard .city:disabled {
+  min-height: 36px;
+  padding: 4px 12px;
+  opacity: 0.75;
+  color: var(--muted);
+  background: var(--quiet);
+}
+
+.picking .layer:not(.pick-target) { opacity: 0.45; }
+.picking .pick-target { outline: 3px solid var(--pick); outline-offset: -3px; }
+
+.actions {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.actions button {
+  height: 52px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.epidemic {
+  flex: 1;
+  background: var(--epidemic);
+  color: #fff;
+}
+
+.undo {
+  width: 72px;
+  background: var(--quiet);
+  font-size: 24px;
+}
+
+.actions button:disabled { opacity: 0.4; }
+
+.pick-hint {
+  flex: 1;
+  font-weight: 600;
+  color: var(--pick);
+}
+
+.cancel {
+  padding: 0 20px;
+  background: var(--quiet);
+}
