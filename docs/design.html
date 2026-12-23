@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iberia Infection Tracker design</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f5f7;--box:#fff;--text:#1d1d1f;--soft:#3a3a3c;--muted:#6e6e73;--line:#e5e5ea;--quiet:#f2f2f7;--shot:#fafafa;--green:#2e8b57;--green-text:#1f6b40;--green-bg:#eaf6ee}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--box:#1c1c1e;--text:#f5f5f7;--soft:#c7c7cc;--muted:#98989d;--line:#38383a;--quiet:#2c2c2e;--shot:#2c2c2e;--green:#3fb950;--green-text:#56d364;--green-bg:#12261e}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.45 -apple-system,system-ui,sans-serif;color:var(--text);background:var(--bg)}
+main{max-width:560px;overflow-wrap:anywhere;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:23px;line-height:1.25;margin:4px 0 8px}
+h2{font-size:19px;margin:22px 0 8px}
+.lede{margin:0 0 14px;color:var(--soft)}
+.lede b,.how b,.pick b{color:var(--green-text)}
+.how{background:var(--box);border-radius:14px;padding:12px 14px;margin-bottom:18px;border:2px solid var(--green)}
+.group{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:26px 4px 8px}
+.d{background:var(--box);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.q{font-size:19px;font-weight:700;line-height:1.3;margin:0 0 10px;display:flex;align-items:flex-start}
+.q>span:last-child{flex:1;min-width:0}
+.n{flex:none;background:var(--text);color:var(--box);font-weight:700;border-radius:999px;min-width:30px;height:30px;line-height:30px;text-align:center;margin-right:8px;font-size:16px}
+figure{margin:0 0 10px}
+figure img,figure svg{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;background:var(--shot)}
+figcaption{font-size:14px;color:var(--muted);margin-top:4px}
+.pick{background:var(--green-bg);border-left:5px solid var(--green);border-radius:10px;padding:10px 12px;margin-top:4px}
+.why{font-size:15px;color:var(--soft);margin-top:4px}
+.d>.why{margin:0 0 10px}
+.alt{font-size:15px;color:var(--muted);margin:8px 0 0;padding-left:18px}
+.alt li{margin:2px 0}
+.end{background:var(--box);border-radius:14px;padding:14px;margin-top:22px}
+.d ul,.d ol{padding-left:20px;margin:6px 0}
+.d li{margin:3px 0}
+.call{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+code{font-size:14px;background:var(--quiet);padding:1px 4px;border-radius:4px}
+</style></head>
+<body>
+<main>
+<h1>Iberia Infection Tracker: design</h1>
+<p class="lede">The design is written and nothing is built yet. Building waits for you to approve this page, which also creates a new public GitHub repo. Publishing the site to GitHub Pages is a separate approval, asked once the app is tested.</p>
+<div class="how"><b>To decide:</b> scroll once. If the design and the repo below are fine, tap <b>Approve and build</b> on the card. To change something, pick <b>Change something</b> and say what.</div>
+
+<section class="d">
+<p class="q"><span class="n">1</span><span>Build this design in a new public repo, Talbatross/IberiaInfectionTracker?</span></p>
+<p class="why">The repo follows your 1817Calculator setup: Vite, plain JavaScript and Vitest. It would live at <code>talbatross.github.io/IberiaInfectionTracker/</code>. A builder agent gets its own Pane on a branch, and you see it working on your phone before anything is published.</p>
+<div class="pick"><b>Pick: Approve and build.</b><div class="why">We've agreed everything here in chat. The calls I made on my own are marked "My call" below, so you can check those.</div></div>
+<ul class="alt"><li>Change something first (say what)</li><li>Use a different repo name (say which)</li></ul>
+</section>
+
+<div class="group">The design</div>
+
+<section class="d">
+<h2 style="margin-top:0">Why</h2>
+<p>When an epidemic hits, the infection discard pile is shuffled and put back on top of the deck. Those cities are what comes next, and it's hard to remember them across a game. One person enters every draw on one phone. At a glance they see <b>the cities most likely to be drawn next</b>.</p>
+<p><b>Goals:</b> an accurate infection deck, quick taps at the table, and <b>never losing the game mid-game</b>, which is what would make you wince.</p>
+<p><b>Non-goals:</b> the board, cubes, outbreaks, the player deck, several players or devices, accounts, and other Pandemic editions.</p>
+</section>
+
+<section class="d">
+<h2 style="margin-top:0">The screen</h2>
+<figure><svg viewBox="0 0 330 420" role="img" aria-label="Phone screen: top-of-deck layer, never drawn layer, discard pile, Epidemic and Undo buttons">
+<rect x="5" y="5" width="320" height="410" rx="24" fill="var(--box)" stroke="var(--line)" stroke-width="2"/>
+<text x="20" y="32" font-size="12" fill="var(--muted)">Epidemics 1 · Rate 2</text><text x="310" y="32" font-size="12" text-anchor="end" fill="var(--muted)">Deck 46 · Discard 2</text>
+<rect x="15" y="42" width="300" height="92" rx="10" fill="#fdeaea"/>
+<text x="24" y="60" font-size="12" font-weight="700" fill="#1d1d1f">▲ Top of deck: next up</text><text x="306" y="60" font-size="12" font-weight="700" text-anchor="end" fill="#1d1d1f">8 · 25% each</text>
+<g font-size="12" fill="#1d1d1f">
+<rect x="24" y="70" width="62" height="24" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="2.5"/><text x="55" y="86" text-anchor="middle">Bilbao</text>
+<rect x="92" y="70" width="66" height="24" rx="12" fill="#fff" stroke="#c53030" stroke-width="2.5"/><text x="125" y="86" text-anchor="middle">Granada</text>
+<rect x="164" y="70" width="58" height="24" rx="12" fill="#fff" stroke="#d69e2e" stroke-width="2.5"/><text x="193" y="86" text-anchor="middle">Lisboa</text>
+<rect x="228" y="70" width="62" height="24" rx="12" fill="#fff" stroke="#1d1d1f" stroke-width="2.5"/><text x="259" y="86" text-anchor="middle">Madrid</text>
+<rect x="24" y="100" width="52" height="24" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="2.5"/><text x="50" y="116" text-anchor="middle">Porto</text>
+<rect x="82" y="100" width="62" height="24" rx="12" fill="#fff" stroke="#c53030" stroke-width="2.5"/><text x="113" y="116" text-anchor="middle">Sevilla</text>
+<rect x="150" y="100" width="66" height="24" rx="12" fill="#fff" stroke="#d69e2e" stroke-width="2.5"/><text x="183" y="116" text-anchor="middle">Valencia</text>
+<rect x="222" y="100" width="72" height="24" rx="12" fill="#fff" stroke="#1d1d1f" stroke-width="2.5"/><text x="258" y="116" text-anchor="middle">Zaragoza</text>
+</g>
+<rect x="15" y="142" width="300" height="160" rx="10" fill="#f1f1f1"/>
+<text x="24" y="160" font-size="12" font-weight="700" fill="#1d1d1f">Never drawn</text><text x="306" y="160" font-size="12" font-weight="700" text-anchor="end" fill="#1d1d1f">38 · 0% this turn</text>
+<g font-size="12" fill="#555">
+<rect x="24" y="170" width="74" height="24" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="2.5"/><text x="61" y="186" text-anchor="middle">A Coruña</text>
+<rect x="104" y="170" width="70" height="24" rx="12" fill="#fff" stroke="#c53030" stroke-width="2.5"/><text x="139" y="186" text-anchor="middle">Albacete</text>
+<rect x="180" y="170" width="74" height="24" rx="12" fill="#fff" stroke="#d69e2e" stroke-width="2.5"/><text x="217" y="186" text-anchor="middle">Albufeira</text>
+<text x="24" y="218" font-size="12" fill="#777">… all 38 cities, A–Z, each its own button …</text>
+<rect x="24" y="230" width="66" height="24" rx="12" fill="#fff" stroke="#1d1d1f" stroke-width="2.5"/><text x="57" y="246" text-anchor="middle">Toledo</text>
+<rect x="96" y="230" width="52" height="24" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="2.5"/><text x="122" y="246" text-anchor="middle">Vigo</text>
+</g>
+<text x="24" y="282" font-size="11" fill="#777">The next epidemic's bottom card comes from here.</text>
+<rect x="15" y="310" width="300" height="52" rx="10" fill="none" stroke="#bbb" stroke-dasharray="5 4" stroke-width="1.5"/>
+<text x="24" y="328" font-size="12" font-weight="700" fill="var(--text)">Discard pile: safe until next epidemic</text>
+<g font-size="12" fill="#777"><rect x="24" y="334" width="58" height="22" rx="11" fill="#eee" stroke="#2b6cb0" stroke-width="2"/><text x="53" y="349" text-anchor="middle">Burgos</text><rect x="88" y="334" width="58" height="22" rx="11" fill="#eee" stroke="#c53030" stroke-width="2"/><text x="117" y="349" text-anchor="middle">Cuenca</text></g>
+<rect x="15" y="372" width="230" height="34" rx="10" fill="#c0392b"/><text x="130" y="394" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">Epidemic</text>
+<rect x="253" y="372" width="62" height="34" rx="10" fill="var(--quiet)"/><text x="284" y="394" font-size="16" text-anchor="middle" fill="var(--text)">↶</text>
+</svg><figcaption>A sketch. The border colors here are placeholders. The real ones come from the cards.</figcaption></figure>
+<ul>
+<li><b>Layers, top to bottom.</b> The top layer is next. Any older layers left from earlier epidemics come under it. Then comes "Never drawn", where the bottom card comes from. Last is the discard pile, which can't come up until the next epidemic.</li>
+<li><b>Every city is a button</b> shown by name, never folded into "+N", and sorted A–Z inside its layer. The page scrolls, and Epidemic and Undo stay pinned to the bottom.</li>
+<li><b>Each button's border is its disease color.</b> The layer sets the background color.</li>
+<li><b>Each layer's header</b> shows how many cards it has and the chance that any one of its cities comes up in the next <i>rate</i> draws.</li>
+</ul>
+</section>
+
+<section class="d">
+<h2 style="margin-top:0">Entering cards</h2>
+<ul>
+<li><b>Draw:</b> tap the city where it sits and it moves to the discard pile. There's no Draw button. Setup's 9 cities and Good Season's bottom card are plain taps too, since the app only needs to know which card left the deck.</li>
+<li><b>Epidemic:</b> tap Epidemic, then tap the city drawn from the bottom. While you pick, only the bottom layer can be tapped, and Cancel backs out. The city goes to the discard pile, the whole discard pile becomes the new top layer, and the infection rate moves up one space.</li>
+<li><b>↶ Undo</b> takes back the last tap or epidemic. You can press it again and again, back to the start of the game.</li>
+<li><b>New game</b> sits in a small menu and asks you to confirm.</li>
+</ul>
+</section>
+
+<section class="d">
+<h2 style="margin-top:0">The rules it follows</h2>
+<p>These come from the <a href="https://cdn.svc.asmodee.net/production-zman/uploads/2024/10/zm7120_rules_web.pdf">official rulebook</a>.</p>
+<ul>
+<li>48 infection cards, one per city: A Coruña, Albacete, Albufeira, Alicante, Almería, Andorra la Vella, Badajoz, Barcelona, Bilbao, Braga, Burgos, Cáceres, Cádiz, Cartagena, Ciudad Real, Coimbra, Córdoba, Cuenca, Donostia, Évora, Gibraltar, Gijón, Girona, Granada, Huelva, Huesca, Jaén, León, Lisboa, Madrid, Málaga, Ourense, Palma de Mallorca, Pamplona, Porto, Salamanca, Santander, Santiago de Compostela, Sevilla, Soria, Tarragona, Teruel, Toledo, Valencia, Valladolid, Vigo, Vitoria-Gasteiz, Zaragoza.</li>
+<li><b>Epidemic:</b> Increase, then Infect (the bottom card is discarded), then Intensify (shuffle the discard pile onto the top of the deck).</li>
+<li><b>Good Season</b> (and <b>When the Plans Were Good</b> replaying it) is the only event that touches the deck: draw just 1 card that infection step, from the bottom. No role and no challenge changes the deck.</li>
+</ul>
+</section>
+
+<section class="d">
+<h2 style="margin-top:0">How it works inside</h2>
+<ul>
+<li><b>The game is a list of entries</b> (<code>draw city</code>, <code>epidemic city</code>). Everything on screen is rebuilt from that list. Undo removes the last entry.</li>
+<li><b>Deck model:</b> layers from top to bottom, each a set of cities, plus the discard pile. It starts as one layer of all 48. A draw takes the city out of whichever layer holds it, and an empty layer disappears. An epidemic takes the city out of the bottom layer, puts the discard pile on top as a new layer and empties the discard pile.</li>
+<li><b>Odds:</b> say <i>r</i> is the rate and <i>C</i> is the number of cards in the layers above this one. A layer of <i>n</i> cards then has <code>min(max(r − C, 0), n) / n</code> chance for each of its cities.</li>
+<li><b>Never losing the game:</b> the entry list is saved to <code>localStorage</code> after every tap, before the screen updates, and loaded when the app opens. Tests cover reloading in the middle of a game.</li>
+<li><b>Tests:</b> Vitest for the deck model, the odds, undo, the double-epidemic case from the rulebook, and saving and loading.</li>
+</ul>
+</section>
+
+<section class="d">
+<h2 style="margin-top:0">My calls (check these)</h2>
+<ul>
+<li><span class="call">My call</span> Repo name <b>IberiaInfectionTracker</b>, public like your other repos.</li>
+<li><span class="call">My call</span> The odds cover "the next <i>rate</i> cards" counted from the current deck. Partway through an infection step they don't count the cards you've already drawn that turn.</li>
+<li><span class="call">My call</span> The infection rate starts at the track's first space, moves up by itself at each epidemic, and can be adjusted with + and −. The builder copies the track values from the board.</li>
+<li><span class="call">My call</span> The disease color of each city comes from the cards and rulebook. You check the list on your phone during testing.</li>
+<li><span class="call">My call</span> City names are spelled as on the cards, so the builder checks spellings like Bilbao and Donostia against the rulebook.</li>
+<li><span class="call">My call</span> It works offline after the first visit, using a small hand-written service worker.</li>
+<li><span class="call">My call</span> No layer is ever collapsed. The longest list is about 48 buttons, which fits in about two phone screens.</li>
+<li><span class="call">My call</span> Deploying works like 1817: publishing a GitHub release runs an Action that builds the site and deploys it to GitHub Pages. The Vite <code>base</code> is set to <code>/IberiaInfectionTracker/</code>.</li>
+</ul>
+<p class="why">One heads-up: iPhone Safari can clear a site's saved data after about 7 days without a visit. That never happens mid-game, and adding the app to your Home Screen avoids it altogether.</p>
+</section>
+
+<div class="end"><b>What happens next:</b> once you approve, I create the repo and a Pane for it, and a builder agent writes a step-by-step plan, then builds it test-first. I check the result, then send you a link to try on your phone. Publishing to GitHub Pages waits for a second yes from you.</div>
+</main>
+</body></html>
