@@ -3,8 +3,8 @@ import { layerChances } from './odds.js'
 
 // Renders the whole screen from the game state. `view.picking` is true while
 // the player is choosing the bottom card of an epidemic; `view.menuOpen` shows
-// the menu.
-export function renderScreen(root, game, view) {
+// the menu and `view.bgaHelp` the BGA bookmark in it. `link` is the BGA link.
+export function renderScreen(root, game, view, link) {
   const { state } = game
   const chances = layerChances(state)
   const deckSize = state.layers.reduce((sum, layer) => sum + layer.cities.length, 0)
@@ -16,7 +16,8 @@ export function renderScreen(root, game, view) {
       <span>Deck ${deckSize} · Discard ${state.discard.length}</span>
       <button class="menu-button" data-action="menu" aria-label="Menu" aria-expanded="${view.menuOpen}">⋯</button>
     </header>
-    ${view.menuOpen ? renderMenu(state) : ''}
+    ${renderLink(link.status)}
+    ${view.menuOpen ? renderMenu(state, view) : ''}
     <main class="layers ${view.picking ? 'picking' : ''}">
       ${state.layers.map((layer, index) => renderLayer(state, layer, index, chances[index], view)).join('')}
       ${renderDiscard(state)}
@@ -31,7 +32,35 @@ export function renderScreen(root, game, view) {
   `
 }
 
-function renderMenu(state) {
+function renderLink(status) {
+  if (!status.shown) return ''
+  const text = status.linked
+    ? `Linked to BGA table ${escape(status.table ?? '')}${status.syncedAt ? ` · synced ${clockTime(status.syncedAt)}` : ''}`
+    : 'Not linked: click the bookmark on BGA'
+  return `
+    <div class="link-bar ${status.linked ? 'linked' : ''}">
+      <span>${text}</span>
+      ${status.linked ? '<button data-action="resync">Resync</button>' : ''}
+    </div>
+    ${status.error ? `<div class="banner" role="alert">${escape(status.error)}. Your saved game is unchanged.</div>` : ''}
+  `
+}
+
+function clockTime(time) {
+  return new Date(time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+}
+
+function renderBgaHelp(view) {
+  return `
+    <div class="bga-help">
+      <p>On a computer, drag this onto your bookmarks bar:</p>
+      <a class="bookmarklet" href="${escape(view.bookmarklet)}">Iberia tracker</a>
+      <p>Then click it on your BGA Pandemic Iberia game. This tracker opens in its own tab and follows the game's infections. If the BGA tab reloads, click the bookmark again.</p>
+    </div>
+  `
+}
+
+function renderMenu(state, view) {
   return `
     <div class="menu" role="menu">
       <div class="menu-row">
@@ -40,6 +69,8 @@ function renderMenu(state) {
         <strong>${state.rate}</strong>
         <button data-action="rate-up" aria-label="Rate up" ${state.ratePosition === RATE_TRACK.length - 1 ? 'disabled' : ''}>+</button>
       </div>
+      <button class="menu-bga" data-action="bga-help" aria-expanded="${view.bgaHelp}">Link to BGA</button>
+      ${view.bgaHelp ? renderBgaHelp(view) : ''}
       <button class="menu-new" data-action="new-game">New game</button>
     </div>
   `
