@@ -16,6 +16,7 @@ export function createGame(storage) {
     epidemic(city) { commit([...entries, { type: 'epidemic', city }]) },
     adjustRate(delta) { commit([...entries, { type: 'rate', delta }]) },
     undo() { if (entries.length > 0) commit(entries.slice(0, -1)) },
+    replaceEntries(synced) { commit([...synced]) },
     newGame() { commit([]) }
   }
 

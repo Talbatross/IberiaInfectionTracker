@@ -21,7 +21,10 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   const { request } = event
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return
+  const url = new URL(request.url)
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return
+  // The BGA script always comes from the network, so a fix reaches the next sync.
+  if (url.pathname.endsWith('/bga-link.js')) return
   const lookup = request.mode === 'navigate' ? './' : request
   event.respondWith(
     caches.match(lookup, { ignoreSearch: true, ignoreVary: true }).then(cached => cached || fetch(request))

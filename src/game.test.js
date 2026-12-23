@@ -67,6 +67,26 @@ describe('a game', () => {
     expect(createGame(storage).state.layers[0].cities).toHaveLength(48)
   })
 
+  it('takes a whole synced game in place of its own, saved and undoable', () => {
+    const storage = memoryStorage()
+    const game = createGame(storage)
+    game.draw('Madrid')
+    game.replaceEntries([{ type: 'draw', city: 'Porto' }, { type: 'epidemic', city: 'Vigo' }])
+    expect(createGame(storage).state).toEqual(game.state)
+    expect(game.state.layers[0].cities).toEqual(['Porto', 'Vigo'])
+    game.undo()
+    expect(game.state.discard).toEqual(['Porto'])
+  })
+
+  it('keeps its game when a synced game cannot be played', () => {
+    const storage = memoryStorage()
+    const game = createGame(storage)
+    game.draw('Madrid')
+    expect(() => game.replaceEntries([{ type: 'draw', city: 'Porto' }, { type: 'draw', city: 'Porto' }])).toThrow()
+    expect(game.state.discard).toEqual(['Madrid'])
+    expect(loadEntries(storage)).toEqual([{ type: 'draw', city: 'Madrid' }])
+  })
+
   it('keeps playing and reports it when the browser will not save', () => {
     const storage = memoryStorage()
     const game = createGame(storage)
